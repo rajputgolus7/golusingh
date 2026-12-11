@@ -41,9 +41,6 @@ export const currentlyLearning: string[] = [
   'Advanced DSA',
   'AI/ML Fundamentals',
   'Cloud Computing',
-  'System Design',
-  'Computer Networks',
-  'Operating Systems',
   'DBMS',
   'Competitive Programming',
 ];
