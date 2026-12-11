@@ -6,10 +6,10 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { GithubIcon, LinkedinIcon } from '../ui/SocialIcons';
 
 const PORTRAIT_BADGES = [
-  { label: 'AI / ML', className: '-left-8 top-10' },
-  { label: 'Agentic AI', className: '-right-10 top-14' },
-  { label: 'Full-Stack', className: '-left-10 bottom-14' },
-  { label: 'Open Source', className: '-right-8 bottom-10' },
+  { label: 'AI / ML', className: '-left-6 top-14' },
+  { label: 'Agentic AI', className: '-right-6 top-20' },
+  { label: 'Full-Stack', className: '-left-8 bottom-24' },
+  { label: 'Open Source', className: '-right-6 bottom-20' },
 ];
 
 function ParticleCanvas() {
@@ -260,35 +260,35 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right — Circular Dark-Studio Portrait Stage */}
+          {/* Right — Seamless Large Portrait Stage */}
           <motion.div
-            initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.94, y: 20 }}
+            initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
             className="lg:col-span-5 flex justify-center order-1 lg:order-2"
           >
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[360px] lg:h-[360px] flex items-center justify-center">
-              {/* Orange ambient aura behind circle */}
+            <div className="relative w-72 sm:w-80 lg:w-[420px] xl:w-[450px] h-[360px] sm:h-[430px] lg:h-[500px] flex items-end justify-center">
+              {/* Warm orange studio backlight */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-6 rounded-full blur-3xl pointer-events-none"
+                className="absolute inset-x-4 top-6 bottom-8 rounded-full blur-3xl pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 45%, rgba(249,115,22,0.24), rgba(234,88,12,0.06) 55%, transparent 75%)',
+                    'radial-gradient(circle at 50% 42%, rgba(249,115,22,0.24), rgba(234,88,12,0.07) 55%, transparent 75%)',
                 }}
               />
 
-              {/* Concentric true-circle orbital rings */}
+              {/* Subtle architectural frame lines behind portrait */}
               <div
                 aria-hidden="true"
-                className="absolute -inset-3 rounded-full border border-orange-500/20 pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -inset-7 rounded-full border border-dashed border-zinc-800/80 pointer-events-none"
+                className="absolute inset-x-6 top-6 bottom-10 rounded-3xl border border-orange-500/15 bg-gradient-to-b from-orange-500/[0.04] via-transparent to-transparent pointer-events-none"
+                style={{
+                  maskImage: 'linear-gradient(to bottom, black 35%, transparent 95%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent 95%)',
+                }}
               />
 
-              {/* Floating domain badges positioned outside the circle */}
+              {/* Floating domain badges positioned cleanly outside the silhouette */}
               {!reduced &&
                 PORTRAIT_BADGES.map((badge, i) => (
                   <motion.div
@@ -312,31 +312,20 @@ export default function Hero() {
                   </motion.div>
                 ))}
 
-              {/* Circular Studio Frame */}
-              <div className="relative z-10 w-full h-full rounded-full overflow-hidden border border-orange-500/35 bg-gradient-to-b from-zinc-900 via-zinc-950 to-black shadow-[0_0_60px_rgba(249,115,22,0.14)]">
-                {/* Warm internal rim-light behind head */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 50% 35%, rgba(249,115,22,0.18), transparent 65%)',
-                  }}
-                />
+              {/* Feathered full-upper-body cutout — melts shoulder & bottom edges into dark bg */}
+              <div
+                className="relative z-10 w-full h-full flex items-end justify-center"
+                style={{
+                  maskImage:
+                    'radial-gradient(ellipse 74% 84% at 50% 42%, black 54%, rgba(0,0,0,0.65) 75%, transparent 98%)',
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 74% 84% at 50% 42%, black 54%, rgba(0,0,0,0.65) 75%, transparent 98%)',
+                }}
+              >
                 <img
                   src={personal.avatar}
                   alt={personal.name}
-                  className="relative z-10 w-full h-full object-cover object-top scale-105 brightness-[0.94] contrast-[1.06] select-none"
-                />
-                {/* Soft inner vignette so portrait blends naturally into the dark frame */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 z-20 rounded-full pointer-events-none"
-                  style={{
-                    boxShadow: 'inset 0 0 42px rgba(0, 0, 0, 0.72)',
-                    background:
-                      'linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 32%)',
-                  }}
+                  className="w-full h-full object-contain object-bottom brightness-[0.94] contrast-[1.06] drop-shadow-[0_12px_40px_rgba(249,115,22,0.12)] select-none"
                 />
               </div>
             </div>
