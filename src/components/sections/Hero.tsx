@@ -6,10 +6,10 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { GithubIcon, LinkedinIcon } from '../ui/SocialIcons';
 
 const PORTRAIT_BADGES = [
-  { label: 'AI / ML', className: '-left-6 top-14' },
-  { label: 'Agentic AI', className: '-right-6 top-20' },
-  { label: 'Full-Stack', className: '-left-8 bottom-24' },
-  { label: 'Open Source', className: '-right-6 bottom-20' },
+  { label: 'AI / ML', className: 'left-0 lg:-left-2 top-16' },
+  { label: 'Agentic AI', className: 'right-0 lg:-right-2 top-24' },
+  { label: 'Full-Stack', className: 'left-0 lg:-left-4 bottom-28' },
+  { label: 'Open Source', className: 'right-0 lg:-right-2 bottom-24' },
 ];
 
 function ParticleCanvas() {
@@ -133,7 +133,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-black pt-24 pb-20 lg:py-24"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-black pt-20 pb-12 lg:pt-16 lg:pb-0"
     >
       <ParticleCanvas />
 
@@ -159,14 +159,14 @@ export default function Hero() {
       />
 
       {/* Main content */}
-      <div className="relative z-10 container mx-auto px-6 max-w-6xl">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="relative z-10 container mx-auto px-6 max-w-7xl">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-4 items-center">
           {/* Left — Identity, headline & CTAs */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 text-center lg:text-left order-2 lg:order-1"
+            className="lg:col-span-6 text-center lg:text-left order-2 lg:order-1"
           >
             {/* Status pill */}
             <motion.div variants={itemVariants} className="flex justify-center lg:justify-start mb-6">
@@ -260,35 +260,35 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right — Seamless Large Portrait Stage */}
+          {/* Right — Large Dominant Portrait Stage */}
           <motion.div
             initial={reduced ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center order-1 lg:order-2"
+            className="lg:col-span-6 flex justify-center lg:justify-end order-1 lg:order-2"
           >
-            <div className="relative w-72 sm:w-80 lg:w-[420px] xl:w-[450px] h-[360px] sm:h-[430px] lg:h-[500px] flex items-end justify-center">
+            <div className="relative w-80 sm:w-[420px] lg:w-[520px] xl:w-[580px] h-[420px] sm:h-[520px] lg:h-[630px] xl:h-[690px] flex items-end justify-center">
               {/* Warm orange studio backlight */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-4 top-6 bottom-8 rounded-full blur-3xl pointer-events-none"
+                className="absolute inset-x-4 top-8 bottom-8 rounded-full blur-3xl pointer-events-none"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 42%, rgba(249,115,22,0.24), rgba(234,88,12,0.07) 55%, transparent 75%)',
+                    'radial-gradient(circle at 50% 42%, rgba(249,115,22,0.26), rgba(234,88,12,0.08) 55%, transparent 75%)',
                 }}
               />
 
               {/* Subtle architectural frame lines behind portrait */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-6 top-6 bottom-10 rounded-3xl border border-orange-500/15 bg-gradient-to-b from-orange-500/[0.04] via-transparent to-transparent pointer-events-none"
+                className="absolute inset-x-10 top-8 bottom-12 rounded-3xl border border-orange-500/15 bg-gradient-to-b from-orange-500/[0.04] via-transparent to-transparent pointer-events-none"
                 style={{
                   maskImage: 'linear-gradient(to bottom, black 35%, transparent 95%)',
                   WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent 95%)',
                 }}
               />
 
-              {/* Floating domain badges positioned cleanly outside the silhouette */}
+              {/* Floating domain badges positioned cleanly around the silhouette */}
               {!reduced &&
                 PORTRAIT_BADGES.map((badge, i) => (
                   <motion.div
@@ -312,20 +312,20 @@ export default function Hero() {
                   </motion.div>
                 ))}
 
-              {/* Feathered full-upper-body cutout — melts shoulder & bottom edges into dark bg */}
+              {/* Feathered full-upper-body cutout — large scale, edges melt into dark bg */}
               <div
                 className="relative z-10 w-full h-full flex items-end justify-center"
                 style={{
                   maskImage:
-                    'radial-gradient(ellipse 74% 84% at 50% 42%, black 54%, rgba(0,0,0,0.65) 75%, transparent 98%)',
+                    'radial-gradient(ellipse 86% 90% at 50% 45%, black 66%, rgba(0,0,0,0.72) 84%, transparent 100%)',
                   WebkitMaskImage:
-                    'radial-gradient(ellipse 74% 84% at 50% 42%, black 54%, rgba(0,0,0,0.65) 75%, transparent 98%)',
+                    'radial-gradient(ellipse 86% 90% at 50% 45%, black 66%, rgba(0,0,0,0.72) 84%, transparent 100%)',
                 }}
               >
                 <img
                   src={personal.avatar}
                   alt={personal.name}
-                  className="w-full h-full object-contain object-bottom brightness-[0.94] contrast-[1.06] drop-shadow-[0_12px_40px_rgba(249,115,22,0.12)] select-none"
+                  className="w-full h-full object-contain object-bottom scale-[1.06] brightness-[0.94] contrast-[1.06] drop-shadow-[0_14px_45px_rgba(249,115,22,0.14)] select-none"
                 />
               </div>
             </div>
