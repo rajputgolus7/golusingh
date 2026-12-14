@@ -11,7 +11,7 @@ export const personal = {
   github: 'https://github.com/rajputgolus7',
   linkedin: 'https://www.linkedin.com/in/golu-singh-ab9276373/',
   resume: '/resume.pdf', // Drop your PDF into public/resume.pdf
-  avatar: '/images/golu-singh.png',
+  avatar: '/images/golu-singh.jpg',
   roles: [
     'Computer Science & Engineering Student',
     'Full-Stack Developer',

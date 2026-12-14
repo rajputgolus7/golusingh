@@ -23,13 +23,44 @@ export default function About() {
         />
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Left — text */}
+          {/* Left — portrait card + bio */}
           <motion.div
             variants={slideInLeft}
             initial="hidden"
             whileInView="visible"
             viewport={viewportOptions}
           >
+            {/* Framed portrait card */}
+            <div className="flex flex-col sm:flex-row items-center sm:items-center gap-5 p-4 mb-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-orange-500/40 transition-colors">
+              <div className="w-32 h-40 rounded-xl overflow-hidden border border-orange-500/30 bg-zinc-950 shrink-0 shadow-lg">
+                <img
+                  src={personal.avatar}
+                  alt={personal.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="text-center sm:text-left min-w-0">
+                <h3 className="text-white font-display font-bold text-xl leading-snug">
+                  {personal.name}
+                </h3>
+                <p className="text-orange-400 text-xs font-mono mt-1">
+                  {personal.degree} · {personal.batch}
+                </p>
+                <p className="text-zinc-500 text-xs mt-1">
+                  {personal.university}
+                </p>
+                <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 mt-3">
+                  <span className="text-[11px] font-mono text-zinc-300 border border-zinc-800 bg-black/50 px-2.5 py-0.5 rounded">
+                    CGPA {personal.cgpa}
+                  </span>
+                  <span className="text-[11px] font-mono text-orange-400 border border-orange-500/25 bg-orange-500/10 px-2.5 py-0.5 rounded">
+                    Google Ambassador · GID 2085
+                  </span>
+                </div>
+              </div>
+            </div>
+
             <div className="space-y-5 text-zinc-400 leading-relaxed">
               <p>
                 I'm <span className="text-white font-semibold">Golu Kumar Singh</span> — a Computer Science & Engineering student at{' '}
